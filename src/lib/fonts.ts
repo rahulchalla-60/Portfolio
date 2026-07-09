@@ -12,6 +12,7 @@ const fontGeistPixel = GeistPixelSquare
 const fontSerif = IBM_Plex_Serif({
   weight: ["400"],
   display: "swap",
+  subsets: ["latin"],
   fallback: ["serif"],
   variable: "--font-serif",
 })
