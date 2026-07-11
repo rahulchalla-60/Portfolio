@@ -1,15 +1,15 @@
 import { Suspense } from "react"
+import Link from "next/link"
 import type { Metadata } from "next"
 import type { ProfilePage, WithContext } from "schema-dts"
 
 import { JSON_LD_ID } from "@/config/json-ld"
 import { JsonLdScript } from "@/lib/json-ld"
 import { absoluteUrl, cn } from "@/lib/utils"
+import { ThemeToggle } from "@/components/theme-toggle"
 import { Awards } from "@/features/portfolio/components/awards"
-import { Blog } from "@/features/portfolio/components/blog"
 import { Bookmarks } from "@/features/portfolio/components/bookmarks"
 import { Certifications } from "@/features/portfolio/components/certifications"
-import { Components } from "@/features/portfolio/components/components"
 import { Education } from "@/features/portfolio/components/education"
 import { Experiences } from "@/features/portfolio/components/experiences"
 import { GitHubContributions } from "@/features/portfolio/components/github-contributions"
@@ -24,8 +24,10 @@ import { Projects } from "@/features/portfolio/components/projects"
 import { SocialLinks } from "@/features/portfolio/components/social-links"
 import { Sponsors } from "@/features/portfolio/components/sponsors"
 import { TechStack } from "@/features/portfolio/components/tech-stack"
-import { Testimonials } from "@/features/portfolio/components/testimonials"
 import { USER } from "@/features/portfolio/data/user"
+import { CursorLight } from "@/features/portfolio/components/cursor-light"
+import { Reveal } from "@/components/ui/reveal"
+import { DesignThemeSelector } from "@/components/design-theme-selector"
 
 export const metadata: Metadata = {
   alternates: {
@@ -38,55 +40,51 @@ export default function ThreeMinPage() {
     <>
       <JsonLdScript data={getProfilePageJsonLd()} />
 
-      <div className="font-[family-name:var(--font-geist-pixel)] [--separator-height:--spacing(8)] **:data-[slot=panel]:scroll-mt-[calc(var(--header-height)+var(--separator-height))]">
-        <div className="mx-auto md:max-w-3xl">
-          <ProfileHeader />
-          <Separator />
+      <div className="font-[family-name:var(--font-geist-pixel)] min-h-screen [--separator-height:--spacing(8)] **:data-[slot=panel]:scroll-mt-[calc(var(--header-height)+var(--separator-height))]">
+        <header className="mx-auto flex w-full items-center justify-between px-4 py-4 lg:px-[270px]">
+          <div className="font-serif-heading text-xl font-bold tracking-widest">
+            RAHUL CHALLA
+          </div>
+          <div className="flex items-center gap-2 md:gap-6 text-sm font-medium">
+            <Link href="#blogs" className="hover:underline hidden md:inline-block">Blogs</Link>
+            <Link href="#components" className="hover:underline hidden md:inline-block">Components</Link>
+            <div className="flex items-center gap-1">
+              <DesignThemeSelector />
+              <ThemeToggle />
+            </div>
+          </div>
+        </header>
 
-          <Overview />
-          <SocialLinks />
-          <GitHubContributions />
-          <Separator />
-
-          <Hello />
-          <Separator />
-
-          <Testimonials />
-          <Separator />
-
-          <Components />
-          <Separator />
-
-          <Blog />
-          <Separator />
-
-          <TechStack />
-          <Separator />
-
-          <Experiences />
-          <Separator />
-
-          <Education />
-          <Separator />
-
-          <Projects />
-          <Separator />
-
-          <Awards />
-          <Separator />
-
-          <Certifications />
-          <Separator />
-
-          <Bookmarks />
-          <Separator />
-
-          <Suspense fallback={<InsightsSkeleton />}>
-            <Insights />
-          </Suspense>
-          <Separator />
-
-          <Sponsors />
+        <div className="mx-auto w-full px-4 lg:px-[270px] pt-8">
+          <Reveal delay={0}><ProfileHeader /></Reveal>
+          <Reveal delay={0.08}><Separator /></Reveal>
+          <Reveal delay={0.16}><Overview /></Reveal>
+          <Reveal delay={0.24}><SocialLinks /></Reveal>
+          <Reveal delay={0.32}><GitHubContributions /></Reveal>
+          <Reveal delay={0.4}><Separator /></Reveal>
+          <Reveal delay={0.48}><Hello /></Reveal>
+          <Reveal delay={0.56}><Separator /></Reveal>
+          <Reveal delay={0.64}><TechStack /></Reveal>
+          <Reveal delay={0.72}><Separator /></Reveal>
+          <Reveal delay={0.8}><Experiences /></Reveal>
+          <Reveal delay={0.88}><Separator /></Reveal>
+          <Reveal delay={0.96}><Education /></Reveal>
+          <Reveal delay={1.04}><Separator /></Reveal>
+          <Reveal delay={1.12}><Projects /></Reveal>
+          <Reveal delay={1.2}><Separator /></Reveal>
+          <Reveal delay={1.28}><Awards /></Reveal>
+          <Reveal delay={1.36}><Separator /></Reveal>
+          <Reveal delay={1.44}><Certifications /></Reveal>
+          <Reveal delay={1.52}><Separator /></Reveal>
+          <Reveal delay={1.6}><Bookmarks /></Reveal>
+          <Reveal delay={1.68}><Separator /></Reveal>
+          <Reveal delay={1.76}>
+            <Suspense fallback={<InsightsSkeleton />}>
+              <Insights />
+            </Suspense>
+          </Reveal>
+          <Reveal delay={1.84}><Separator /></Reveal>
+          <Reveal delay={1.92}><Sponsors /></Reveal>
         </div>
       </div>
     </>
@@ -100,8 +98,6 @@ function getProfilePageJsonLd(): WithContext<ProfilePage> {
     "@id": absoluteUrl("/3-min"),
     dateCreated: new Date(USER.dateCreated).toISOString(),
     dateModified: new Date().toISOString(),
-    // Reference the Person defined in the WebSite node (rendered globally in
-    // the root layout) so both blocks resolve to the same entity.
     mainEntity: { "@id": JSON_LD_ID.person },
   }
 }
@@ -114,14 +110,6 @@ function Separator({ className }: { className?: string }) {
         className
       )}
     >
-      {/* <div
-        className="absolute -top-1.25 -left-1.25 z-2 flex size-2.25 border bg-background"
-        aria-hidden
-      />
-      <div
-        className="absolute -top-1.25 -right-1.25 z-2 flex size-2.25 border bg-background"
-        aria-hidden
-      /> */}
     </div>
   )
 }
