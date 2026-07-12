@@ -615,31 +615,7 @@
 
 /* Multi-Theme Architecture */
 
-[data-design="paper"] {
-  --background: #f0ebe1;
-  --foreground: #2b2621;
-  --muted: transparent;
-  --muted-foreground: #8a8073;
-  --color-line: #d8cfc0;
-  --accent: #6b5d4f;
-}
 
-html.dark[data-design="paper"], html.dark [data-design="paper"] {
-  --background: #1a1714;
-  --foreground: #e8e2d5;
-  --muted: transparent;
-  --muted-foreground: #8a8073;
-  --color-line: #2b2621;
-  --accent: #7a8471;
-}
-
-[data-design="paper"] h1, 
-[data-design="paper"] h2, 
-[data-design="paper"] h3, 
-[data-design="paper"] [data-slot="panel-title"], 
-[data-design="paper"] .font-serif-heading {
-  font-family: var(--font-serif), serif;
-}
 
 /* Carbon Copy Theme */
 @keyframes typewriter-jitter {
@@ -772,117 +748,6 @@ html.dark[data-design="folded"], html.dark [data-design="folded"] {
   box-shadow: 0 4px 6px rgba(0,0,0,0.1) !important;
 }
 
-/* Museum Label Theme */
-[data-design="museum"] {
-  --background: #efe9dd;
-  --foreground: #2b2621;
-  --muted: transparent;
-  --muted-foreground: #8a8073;
-  --color-line: #d8cfc0;
-  --accent: #2b2621;
-  counter-reset: panel-counter;
-}
-
-html.dark[data-design="museum"], html.dark [data-design="museum"] {
-  --background: #efe9dd;
-  --foreground: #2b2621;
-  --muted: transparent;
-  --muted-foreground: #8a8073;
-  --color-line: #d8cfc0;
-  --accent: #2b2621;
-}
-
-[data-design="museum"] h1, 
-[data-design="museum"] h2, 
-[data-design="museum"] h3, 
-[data-design="museum"] [data-slot="panel-title"], 
-[data-design="museum"] .font-serif-heading {
-  font-family: var(--font-serif), serif;
-}
-
-/* Exhibit Cards */
-[data-design="museum"] [data-slot="panel"] {
-  border: 1px solid var(--color-line);
-  padding: 2.5rem 2rem;
-  margin-bottom: 2rem;
-  position: relative;
-  background: var(--background);
-  counter-increment: panel-counter;
-}
-[data-design="museum"] [data-slot="panel"]::before {
-  content: "CAT. NO. 0" counter(panel-counter);
-  position: absolute;
-  top: 1rem;
-  left: 1rem;
-  font-family: var(--font-mono), monospace;
-  font-size: 0.65rem;
-  color: var(--muted-foreground);
-  letter-spacing: 0.05em;
-}
-
-/* Museum Tags / Curator Links */
-[data-design="museum"] [data-slot="tag"],
-[data-design="museum"] a.rounded-full,
-[data-design="museum"] button.rounded-full {
-  background-color: transparent !important;
-  color: #2b2621 !important;
-  border: none !important;
-  font-variant: small-caps;
-  letter-spacing: 0.05em;
-  padding-left: 0 !important;
-  padding-right: 0 !important;
-  text-decoration: none;
-}
-
-[data-design="museum"] [data-slot="tag"] svg,
-[data-design="museum"] a.rounded-full svg,
-[data-design="museum"] button.rounded-full svg {
-  display: none !important; /* Museum labels are text only */
-}
-
-[data-design="museum"] [data-slot="tag"]:hover,
-[data-design="museum"] a.rounded-full:hover,
-[data-design="museum"] button.rounded-full:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-/* Project Card Measuring Line Animation */
-[data-design="museum"] .group\/project {
-  position: relative;
-}
-[data-design="museum"] .group\/project:hover {
-  background-color: transparent !important;
-}
-[data-design="museum"] .group\/project::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 0;
-  height: 1px;
-  background-color: #8a8073;
-  transition: width 300ms ease-out;
-  pointer-events: none;
-}
-[data-design="museum"] .group\/project::before {
-  content: "W: 42cm × H: 30cm";
-  position: absolute;
-  bottom: -16px;
-  right: 16px;
-  color: #8a8073;
-  font-family: var(--font-mono), monospace;
-  font-size: 0.6rem;
-  opacity: 0;
-  transition: opacity 200ms ease-in 100ms;
-  pointer-events: none;
-}
-[data-design="museum"] .group\/project:hover::after {
-  width: 100%;
-}
-[data-design="museum"] .group\/project:hover::before {
-  opacity: 1;
-}
 
 /* Sun-Bleached / Darkroom Theme */
 [data-design="sunbleached"] {

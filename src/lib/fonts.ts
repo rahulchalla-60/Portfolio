@@ -1,4 +1,4 @@
-import { IBM_Plex_Serif } from "next/font/google"
+import { IBM_Plex_Serif, Instrument_Serif } from "next/font/google"
 import { GeistMono } from "geist/font/mono"
 import { GeistSans } from "geist/font/sans"
 import { GeistPixelSquare } from "geist/font/pixel"
@@ -9,7 +9,7 @@ const fontSans = GeistSans
 const fontMono = GeistMono
 const fontGeistPixel = GeistPixelSquare
 
-const fontSerif = IBM_Plex_Serif({
+const fontSerif = Instrument_Serif({
   weight: ["400"],
   display: "swap",
   subsets: ["latin"],

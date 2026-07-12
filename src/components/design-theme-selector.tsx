@@ -13,10 +13,8 @@ import { useDesignThemeStore, type DesignTheme } from "@/store/design-theme-stor
 
 const themes: { id: DesignTheme; label: string }[] = [
   { id: "default", label: "Default" },
-  { id: "paper", label: "Aged Paper" },
   { id: "carbon", label: "Carbon Copy" },
   { id: "folded", label: "Folded Letter" },
-  { id: "museum", label: "Museum Label" },
   { id: "sunbleached", label: "Sun-Bleached" },
 ]
 

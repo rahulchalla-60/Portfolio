@@ -3,30 +3,7 @@ import { useEffect, useState } from "react"
 import { useDesignThemeStore } from "@/store/design-theme-store"
 import { CursorLight } from "@/features/portfolio/components/cursor-light"
 
-function PaperOverlay() {
-  return (
-    <div className="pointer-events-none fixed inset-0 z-50 overflow-hidden">
-      <svg className="absolute inset-0 h-full w-full opacity-[0.04] mix-blend-multiply dark:mix-blend-overlay dark:opacity-[0.08]">
-        <filter id="noise">
-          <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" stitchTiles="stitch" />
-          <feColorMatrix type="matrix" values="1 0 0 0 0, 0 1 0 0 0, 0 0 1 0 0, 0 0 0 0.2 0" />
-        </filter>
-        <rect width="100%" height="100%" filter="url(#noise)" />
-      </svg>
-      <div 
-        className="absolute inset-0"
-        style={{
-          backgroundImage: `
-            linear-gradient(105deg, transparent 40%, rgba(0,0,0,0.02) 41%, transparent 42%),
-            linear-gradient(15deg, transparent 60%, rgba(0,0,0,0.02) 61%, transparent 62%),
-            linear-gradient(70deg, transparent 80%, rgba(0,0,0,0.02) 81%, transparent 82%)
-          `
-        }}
-      />
-      <div className="absolute inset-0 shadow-[inset_0_0_60px_rgba(0,0,0,0.05)] dark:shadow-[inset_0_0_60px_rgba(0,0,0,0.4)]" />
-    </div>
-  )
-}
+
 
 function CarbonOverlay() {
   return (
@@ -92,14 +69,7 @@ export function ThemeDecorators() {
     return null
   }
   
-  if (theme === "paper") {
-    return (
-      <>
-        <PaperOverlay />
-        <CursorLight />
-      </>
-    )
-  }
+
   
   if (theme === "carbon") {
     return <CarbonOverlay />
