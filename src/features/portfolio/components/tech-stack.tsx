@@ -57,7 +57,7 @@ export function TechStack() {
                           href={item.href}
                           target="_blank"
                           rel="noopener"
-                          className="flex h-(--badge-height) items-center justify-center gap-1.25 rounded-full bg-transparent px-2 font-mono text-xs text-foreground inset-ring-1 inset-ring-line [&_svg]:pointer-events-none [&_svg]:size-3.5 [&_svg]:shrink-0 [&_svg]:text-foreground"
+                          className="flex h-(--badge-height) items-center justify-center gap-1.25 rounded-full bg-transparent px-2 font-mono text-xs text-foreground inset-ring-1 inset-ring-line transition-transform hover:scale-[1.03] hover:-rotate-1 [&_svg]:pointer-events-none [&_svg]:size-3.5 [&_svg]:shrink-0 [&_svg]:text-foreground"
                         >
                           {item.icon}
                           {item.title}

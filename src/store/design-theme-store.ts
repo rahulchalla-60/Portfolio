@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 
-export type DesignTheme = 'default' | 'paper' | 'carbon' | 'folded' | 'museum' | 'sunbleached'
+export type DesignTheme = 'default' | 'carbon' | 'folded' | 'sunbleached'
 
 interface DesignThemeState {
   theme: DesignTheme

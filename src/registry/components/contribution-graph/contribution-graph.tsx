@@ -23,6 +23,7 @@ import {
   parseISO,
   subWeeks,
 } from "date-fns"
+import { motion } from "framer-motion"
 
 import { cn } from "@/lib/utils"
 
@@ -333,7 +334,7 @@ export const ContributionGraphBlock = ({
   }
 
   return (
-    <rect
+    <motion.rect
       className={cn(THEME, className)}
       data-count={activity.count}
       data-date={activity.date}
@@ -344,7 +345,10 @@ export const ContributionGraphBlock = ({
       width={blockSize}
       x={(blockSize + blockMargin) * weekIndex}
       y={labelHeight + (blockSize + blockMargin) * dayIndex}
-      {...props}
+      initial={{ scale: 0, opacity: 0 }}
+      animate={{ scale: 1, opacity: 1 }}
+      transition={{ delay: (weekIndex * 7 + dayIndex) * 0.015, duration: 0.2, ease: "easeOut" }}
+      {...(props as any)}
     />
   )
 }
